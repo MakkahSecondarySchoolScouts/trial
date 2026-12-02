@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script src="trial-seed.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c4a37" />
+  <title>لوحة التحكم | كشافة مكة الثانوية</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=21" />
+</head>
+<body class="dashboard-page">
+
+  <div class="dash-app" id="dashboardApp">
+    <!-- القائمة الجانبية بعد تسجيل الدخول -->
+    <aside class="sidebar" id="sidebar">
+      <a class="side-brand" href="index.html">
+        <span class="side-brand-mark"><svg class="icon"><use href="#i-emblem"></use></svg></span>
+        <span><strong>كشافة مكة الثانوية</strong><small>لوحة التحكم</small></span>
+      </a>
+
+      <p class="side-label">الحالة</p>
+      <nav class="side-nav status-nav" aria-label="الحالة">
+        <button class="side-link" type="button" data-view="profile"><svg class="icon"><use href="#i-users"></use></svg> الملف الشخصي</button>
+      </nav>
+
+      <p class="side-label">القائمة الرئيسية</p>
+      <nav class="side-nav" aria-label="قائمة لوحة التحكم">
+        <button class="side-link is-active" type="button" data-view="overview"><svg class="icon"><use href="#i-home"></use></svg> نظرة عامة</button>
+        <button class="side-link" type="button" data-view="members"><svg class="icon"><use href="#i-users"></use></svg> الأعضاء</button>
+        <button class="side-link" type="button" data-view="news"><svg class="icon"><use href="#i-news"></use></svg> الأخبار</button>
+        <button class="side-link" type="button" data-view="events"><svg class="icon"><use href="#i-calendar"></use></svg> الفعاليات</button>
+        <button class="side-link" type="button" data-view="gallery"><svg class="icon"><use href="#i-image"></use></svg> المعرض</button>
+        <button class="side-link" type="button" data-view="settings"><svg class="icon"><use href="#i-tools"></use></svg> الإعدادات</button>
+      </nav>
+
+      <p class="side-label">أدوات الفرقة</p>
+      <nav class="side-nav" aria-label="أدوات الفرقة">
+        <button class="side-link leader-only" type="button" data-view="joinRequests" data-leader-only><svg class="icon"><use href="#i-shield"></use></svg> طلبات الانضمام <span class="side-count" id="joinCount">0</span></button>
+        <button class="side-link" type="button" data-view="reports"><svg class="icon"><use href="#i-news"></use></svg> التقارير</button>
+        <button class="side-link" type="button" data-view="attendance"><svg class="icon"><use href="#i-check"></use></svg> التحضير</button>
+        <button class="side-link leader-only" type="button" data-view="leadersChat" data-leader-only><svg class="icon"><use href="#i-shield"></use></svg> شات المسؤولين <span class="side-count">خاص</span></button>
+        <button class="side-link" type="button" data-view="scoutsChat"><svg class="icon"><use href="#i-users"></use></svg> شات الكشافة</button>
+        <button class="side-link" type="button" data-view="notifications"><svg class="icon"><use href="#i-calendar"></use></svg> التنبيهات <span class="side-count" id="notifCount">0</span></button>
+        <button class="side-link" type="button" data-view="patrols"><svg class="icon"><use href="#i-flag"></use></svg> الطلائع</button>
+        <button class="side-link" type="button" data-view="evaluation"><svg class="icon"><use href="#i-award"></use></svg> التقييم الكشفي</button>
+        <button class="side-link" type="button" data-view="notes"><svg class="icon"><use href="#i-home"></use></svg> ملاحظات الكشافة</button>
+      </nav>
+
+      <p class="side-label">الحساب</p>
+      <button class="side-link logout" type="button" id="logoutBtn"><svg class="icon"><use href="#i-logout"></use></svg> تسجيل الخروج</button>
+
+      <div class="side-foot"><svg class="icon"><use href="#i-shield"></use></svg> كن مستعداً</div>
+    </aside>
+
+    <div class="dash-overlay" id="dashOverlay" aria-hidden="true"></div>
+
+    <div class="dash-main">
+      <header class="dash-header">
+        <button class="dash-menu-toggle" id="dashMenuToggle" aria-label="فتح القائمة"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <div class="dash-heading">
+          <h1 id="viewTitle">نظرة عامة</h1>
+          <p id="viewSubtitle">مرحباً بعودتك، إليك ملخص نشاط الفرقة.</p>
+        </div>
+        <div class="dash-user">
+          <span class="user-avatar" id="dashUserAvatar"><svg class="icon"><use href="#i-users"></use></svg></span>
+          <span class="user-meta"><strong id="dashUserName">admin</strong><small id="dashRole">قائد الفرقة</small></span>
+        </div>
+      </header>
+
+      <main class="dash-content">
+
+        <!-- نظرة عامة -->
+        <section class="dash-view is-active" data-view="overview">
+          <div class="dash-stats">
+            <article class="dash-stat"><span class="dash-stat-icon green"><svg class="icon"><use href="#i-users"></use></svg></span><div><small>إجمالي الأعضاء</small><strong id="statMembers">0</strong><em id="statMembersNote"></em></div></article>
+            <article class="dash-stat"><span class="dash-stat-icon gold"><svg class="icon"><use href="#i-shield"></use></svg></span><div><small>القادة والمرشدون</small><strong id="statLeaders">0</strong><em>حسب الحسابات المقبولة</em></div></article>
+            <article class="dash-stat"><span class="dash-stat-icon blue"><svg class="icon"><use href="#i-calendar"></use></svg></span><div><small>فعاليات قادمة</small><strong id="statEvents">0</strong><em id="statEventsNote"></em></div></article>
+            <article class="dash-stat"><span class="dash-stat-icon purple"><svg class="icon"><use href="#i-news"></use></svg></span><div><small>أخبار منشورة</small><strong id="statNews">0</strong><em id="statNewsNote"></em></div></article>
+          </div>
+
+          <div class="dash-panels">
+            <article class="dash-panel">
+              <div class="panel-head"><h2>آخر النشاطات</h2><button class="mini-link" type="button" data-go="reports">عرض التقارير</button></div>
+              <ul class="activity-list" id="activityList"></ul>
+            </article>
+
+            <article class="dash-panel">
+              <div class="panel-head"><h2>إجراءات سريعة</h2></div>
+              <div class="quick-actions">
+                <button class="quick-action edit-control" type="button" data-go="members"><svg class="icon"><use href="#i-users"></use></svg><span>إضافة كشاف جديد</span><svg class="icon arrow"><use href="#i-arrow"></use></svg></button>
+                <button class="quick-action edit-control" type="button" data-go="news"><svg class="icon"><use href="#i-news"></use></svg><span>كتابة خبر</span><svg class="icon arrow"><use href="#i-arrow"></use></svg></button>
+                <button class="quick-action edit-control" type="button" data-go="events"><svg class="icon"><use href="#i-calendar"></use></svg><span>جدولة فعالية</span><svg class="icon arrow"><use href="#i-arrow"></use></svg></button>
+                <button class="quick-action edit-control" type="button" data-go="gallery"><svg class="icon"><use href="#i-image"></use></svg><span>رفع صور</span><svg class="icon arrow"><use href="#i-arrow"></use></svg></button>
+              </div>
+            </article>
+          </div>
+
+          <article class="dash-panel">
+            <div class="panel-head"><h2>الفعاليات القادمة</h2><button class="mini-link" type="button" data-go="events">إدارة الفعاليات</button></div>
+            <div class="table-wrap">
+              <table class="dash-table">
+                <thead><tr><th>الفعالية</th><th>التاريخ</th><th>المكان</th><th>المشاركون</th><th>الحالة</th></tr></thead>
+                <tbody id="upcomingEventsBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- الأعضاء -->
+        <section class="dash-view" data-view="members">
+          <div class="view-toolbar">
+            <label class="search-box"><svg class="icon"><use href="#i-users"></use></svg><input type="search" id="memberSearch" placeholder="ابحث عن كشاف..." /></label>
+            <button class="btn btn-gold btn-sm edit-control" type="button" id="toggleMemberForm"><svg class="icon"><use href="#i-plus"></use></svg> إضافة كشاف</button>
+          </div>
+          <form class="inline-form edit-control" id="memberForm" hidden>
+            <label>الاسم<input type="text" name="name" required /></label>
+            <label>الوحدة<select name="unit"><option value="الأشبال">الأشبال</option><option value="الكشافة">الكشافة</option><option value="الجوالة والقادة">الجوالة والقادة</option></select></label>
+            <label>الصف<input type="text" name="grade" /></label>
+            <label>الجوال<input type="tel" name="phone" dir="ltr" /></label>
+            <label>البريد<input type="email" name="email" dir="ltr" /></label>
+            <label>الرتبة<input type="text" name="role" placeholder="كشاف / عريف / ..." /></label>
+            <label>الحالة<select name="status"><option value="نشط">نشط</option><option value="معلق">معلق</option></select></label>
+            <button class="btn btn-gold btn-sm" type="submit"><svg class="icon"><use href="#i-check"></use></svg> حفظ الكشاف</button>
+          </form>
+          <article class="dash-panel">
+            <div class="table-wrap">
+              <table class="dash-table">
+                <thead><tr><th>الاسم</th><th>الوحدة</th><th>الصف</th><th>الجوال</th><th>الحالة</th><th>إجراءات</th></tr></thead>
+                <tbody id="membersBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- الأخبار -->
+        <section class="dash-view" data-view="news">
+          <div class="view-toolbar">
+            <label class="search-box"><svg class="icon"><use href="#i-news"></use></svg><input type="search" id="newsSearch" placeholder="ابحث في الأخبار..." /></label>
+            <button class="btn btn-gold btn-sm edit-control" type="button" id="toggleNewsForm"><svg class="icon"><use href="#i-plus"></use></svg> خبر جديد</button>
+          </div>
+          <form class="inline-form edit-control" id="newsForm" hidden>
+            <label>العنوان<input type="text" name="title" required /></label>
+            <label>التصنيف<select name="category"><option value="مخيمات">مخيمات</option><option value="تدريب">تدريب</option><option value="خدمة المجتمع">خدمة المجتمع</option><option value="رحلات">رحلات</option><option value="إنجازات">إنجازات</option><option value="الفرقة">الفرقة</option></select></label>
+            <label>التاريخ<input type="date" name="date" required /></label>
+            <label>الحالة<select name="published"><option value="true">منشور</option><option value="false">مسودة</option></select></label>
+            <label>ملخص الخبر<textarea name="excerpt" rows="2" required></textarea></label>
+            <label>النص الكامل<textarea name="body" rows="3"></textarea></label>
+            <button class="btn btn-gold btn-sm" type="submit"><svg class="icon"><use href="#i-check"></use></svg> حفظ الخبر</button>
+          </form>
+          <article class="dash-panel news-list" id="adminNewsList"></article>
+        </section>
+
+        <!-- الفعاليات -->
+        <section class="dash-view" data-view="events">
+          <div class="view-toolbar">
+            <p class="toolbar-note">جدول الفعاليات القادمة للفرقة</p>
+            <button class="btn btn-gold btn-sm edit-control" type="button" id="toggleEventForm"><svg class="icon"><use href="#i-plus"></use></svg> فعالية جديدة</button>
+          </div>
+          <form class="inline-form edit-control" id="eventForm" hidden>
+            <label>الفعالية<input type="text" name="title" required /></label>
+            <label>التاريخ<input type="date" name="date" required /></label>
+            <label>المكان<input type="text" name="location" /></label>
+            <label>المشاركون<input type="number" name="participants" min="0" value="0" /></label>
+            <label>الحالة<select name="status"><option value="جاهزة">جاهزة</option><option value="قيد التجهيز">قيد التجهيز</option></select></label>
+            <label>الوصف<textarea name="description" rows="3"></textarea></label>
+            <button class="btn btn-gold btn-sm" type="submit"><svg class="icon"><use href="#i-check"></use></svg> حفظ الفعالية</button>
+          </form>
+          <div class="event-grid" id="adminEventsGrid"></div>
+        </section>
+
+        <!-- المعرض -->
+        <section class="dash-view" data-view="gallery">
+          <div class="view-toolbar">
+            <p class="toolbar-note">صور المخيمات والرحلات والأنشطة</p>
+            <button class="btn btn-gold btn-sm edit-control" type="button" id="toggleGalleryForm"><svg class="icon"><use href="#i-plus"></use></svg> إضافة صورة</button>
+          </div>
+          <form class="inline-form edit-control" id="galleryForm" hidden>
+            <label>عنوان الصورة<input type="text" name="title" required /></label>
+            <label>التصنيف<select name="category"><option value="camp">مخيمات</option><option value="trip">رحلات</option><option value="service">خدمة المجتمع</option></select></label>
+            <label>الصورة<input type="file" name="imageFile" accept="image/*" aria-label="اختر صورة من الألبوم أو التقط صورة جديدة" /></label>
+            <input type="hidden" name="image" />
+            <p class="field-hint" id="galleryImageHint">اختر صورة من ألبوم الكاميرا أو التقط صورة جديدة. تُضغط الصورة تلقائياً قبل الحفظ.</p>
+            <label>التاريخ<input type="date" name="date" /></label>
+            <button class="btn btn-gold btn-sm" type="submit"><svg class="icon"><use href="#i-check"></use></svg> حفظ الصورة</button>
+          </form>
+          <div class="admin-gallery" id="adminGalleryGrid"></div>
+        </section>
+
+        <!-- الإعدادات -->
+        <section class="dash-view" data-view="settings">
+          <article class="dash-panel settings-panel">
+            <h2>بيانات الفرقة</h2>
+            <form id="settingsForm" class="settings-form">
+              <div class="form-row">
+                <label>اسم المدرسة<input type="text" name="schoolName" /></label>
+                <label>اسم الفرقة<input type="text" name="groupName" /></label>
+              </div>
+              <div class="form-row">
+                <label>رقم التواصل<input type="tel" name="phone" dir="ltr" /></label>
+                <label>البريد الإلكتروني<input type="email" name="email" dir="ltr" /></label>
+              </div>
+              <label>العنوان<input type="text" name="address" /></label>
+              <label>أوقات التواصل<input type="text" name="hours" /></label>
+              <label>نبذة عن الفرقة<textarea name="about" rows="4"></textarea></label>
+              <label>رابط الخريطة (Google Maps)<input type="url" name="mapUrl" dir="ltr" placeholder="https://www.google.com/maps/embed?..." /></label>
+              <div class="form-row">
+                <label>إنستغرام<input type="url" name="instagram" dir="ltr" placeholder="https://..." /></label>
+                <label>إكس<input type="url" name="x" dir="ltr" placeholder="https://..." /></label>
+              </div>
+              <label>سناب شات<input type="url" name="snapchat" dir="ltr" placeholder="https://..." /></label>
+              <button class="btn btn-gold edit-control" type="submit"><svg class="icon"><use href="#i-check"></use></svg> حفظ التغييرات</button>
+              <small class="settings-note">تُحفظ البيانات على السيرفر وتظهر فوراً في الموقع الرئيسي.</small>
+            </form>
+          </article>
+          <article class="dash-panel settings-panel server-panel">
+            <h2>ربط السيرفر</h2>
+            <label class="server-token-label">رمز السيرفر (مطلوب في النسخة المنشورة)
+              <input type="text" id="serverToken" placeholder="الصق رمز السيرفر هنا" dir="ltr" autocomplete="off" />
+            </label>
+            <small class="settings-note" id="serverTokenNote">الصق الرمز الذي أعطاك المطور ثم اضغط حفظ الإعدادات. يُحفظ في هذا المتصفح ويلزم للحفظ والموافقة على الطلبات.</small>
+          </article>
+        </section>
+
+        <!-- الملف الشخصي -->
+        <section class="dash-view" data-view="profile">
+          <article class="dash-panel profile-panel">
+            <div class="panel-head"><h2>الملف الشخصي</h2></div>
+            <div class="profile-layout">
+              <div class="profile-preview">
+                <div class="profile-avatar" id="profileAvatar"><svg class="icon"><use href="#i-users"></use></svg></div>
+                <strong id="profilePreviewName">—</strong>
+                <small id="profilePreviewRole">—</small>
+              </div>
+              <form class="profile-form" id="profileForm">
+                <label>الاسم المعروض<input type="text" id="profileName" name="name" maxlength="60" required /></label>
+                <label>حجم الصورة في الشات
+                  <select id="profileAvatarSize" name="avatarSize">
+                    <option value="sm">صغير</option>
+                    <option value="md" selected>متوسط</option>
+                    <option value="lg">كبير</option>
+                  </select>
+                </label>
+                <label>صورة الملف الشخصي<input type="file" id="profilePhoto" name="photoFile" accept="image/*" aria-label="اختر صورة من الألبوم أو التقط صورة جديدة" /></label>
+                <div class="profile-crop" id="profileCrop" hidden>
+                  <div class="crop-stage" id="cropStage" aria-label="اسحب الصورة لتحديد مكان ظهورها"><img id="cropImage" alt="" draggable="false" /></div>
+                  <div class="crop-controls">
+                    <label>تكبير الصورة<input type="range" id="cropZoom" min="100" max="300" value="100" step="5" /></label>
+                    <span class="crop-help">اسحب الصورة داخل المربع لتحديد مكان ظهورها.</span>
+                  </div>
+                </div>
+                <p class="field-hint">تحكّم بتكبير الصورة ومكانها قبل الحفظ، واختر حجم ظهورها بجانب رسائلك في الشات.</p>
+                <div class="profile-actions">
+                  <button class="btn btn-gold btn-sm" type="submit"><svg class="icon"><use href="#i-check"></use></svg> حفظ الملف الشخصي</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="removeProfilePhoto">حذف الصورة</button>
+                </div>
+              </form>
+            </div>
+          </article>
+        </section>
+
+        <!-- طلبات الانضمام -->
+        <section class="dash-view leader-only" data-view="joinRequests" data-leader-only>
+          <div class="view-toolbar">
+            <p class="toolbar-note">الطلبات الواردة من موقع الفرقة — راجعها وحدّد الرتبة ثم وافق.</p>
+            <button class="btn btn-ghost btn-sm edit-control" type="button" id="refreshJoinRequests"><svg class="icon"><use href="#i-tools"></use></svg> تحديث</button>
+          </div>
+          <div class="mail-status" id="mailStatus" hidden></div>
+          <article class="dash-panel"><div class="join-request-list" id="joinRequestsList"></div></article>
+        </section>
+
+        <!-- التقارير -->
+        <section class="dash-view" data-view="reports">
+          <div class="view-toolbar">
+            <p class="toolbar-note">تقارير الفرقة الدورية والنشاطات</p>
+            <button class="btn btn-gold btn-sm edit-control" type="button" id="toggleReportForm"><svg class="icon"><use href="#i-plus"></use></svg> تقرير جديد</button>
+          </div>
+          <form class="inline-form edit-control" id="reportForm" hidden>
+            <label>عنوان التقرير<input type="text" name="title" placeholder="مثال: تقرير مخيم وادي النخيل" required /></label>
+            <label>النوع<select name="type"><option value="activity">نشاط</option><option value="monthly">شهري</option><option value="event">فعالية</option><option value="service">خدمة مجتمع</option></select></label>
+            <label>التاريخ<input type="date" name="date" required /></label>
+            <label>التفاصيل<textarea name="details" rows="3" placeholder="اكتب تفاصيل التقرير..."></textarea></label>
+            <button class="btn btn-gold btn-sm" type="submit">حفظ التقرير</button>
+          </form>
+          <article class="dash-panel"><div class="item-list" id="reportsList"></div></article>
+        </section>
+
+        <!-- التحضير -->
+        <section class="dash-view" data-view="attendance">
+          <div class="view-toolbar">
+            <p class="toolbar-note">تسجيل حضور الكشافة في الأنشطة</p>
+            <div class="toolbar-controls">
+              <select id="attendanceActivity"></select>
+              <button class="btn btn-gold btn-sm edit-control" type="button" id="saveAttendance"><svg class="icon"><use href="#i-check"></use></svg> حفظ التحضير</button>
+            </div>
+          </div>
+          <article class="dash-panel">
+            <div class="attendance-grid" id="attendanceList"></div>
+            <p class="attendance-summary" id="attendanceSummary"></p>
+          </article>
+        </section>
+
+        <!-- شات المسؤولين -->
+        <section class="dash-view" data-view="leadersChat" data-leader-only>
+          <div class="locked-note">هذه المحادثة مخصّصة للقائد ونائبه والعريف والعريف الأول فقط.</div>
+          <div class="chat-shell">
+            <div class="chat-head"><svg class="icon"><use href="#i-shield"></use></svg><div><strong>شات المسؤولين</strong><small>قائد · نائب قائد · عريف أول · عريف</small></div><span class="badge gold">خاص</span></div>
+            <div class="chat-messages" id="leadersMessages"></div>
+            <form class="chat-form" id="leadersChatForm"><input type="text" name="message" placeholder="اكتب رسالة للمسؤولين..." autocomplete="off" required /><button class="btn btn-gold btn-sm" type="submit">إرسال</button></form>
+          </div>
+        </section>
+
+        <!-- شات الكشافة -->
+        <section class="dash-view" data-view="scoutsChat">
+          <div class="chat-shell">
+            <div class="chat-head"><svg class="icon"><use href="#i-users"></use></svg><div><strong>شات الكشافة</strong><small>محادثة عامة يشارك فيها جميع أعضاء الفرقة</small></div><span class="badge green">عام</span></div>
+            <div class="chat-messages" id="scoutsMessages"></div>
+            <form class="chat-form" id="scoutsChatForm"><input type="text" name="message" placeholder="اكتب رسالة لجميع الكشافة..." autocomplete="off" required /><button class="btn btn-gold btn-sm" type="submit">إرسال</button></form>
+          </div>
+        </section>
+
+        <!-- التنبيهات -->
+        <section class="dash-view" data-view="notifications">
+          <div class="view-toolbar">
+            <p class="toolbar-note">تنبيهات الفرقة والكشافة</p>
+            <button class="btn btn-gold btn-sm edit-control" type="button" id="toggleNotificationForm"><svg class="icon"><use href="#i-plus"></use></svg> تنبيه جديد</button>
+          </div>
+          <form class="inline-form edit-control" id="notificationForm" hidden>
+            <label>عنوان التنبيه<input type="text" name="title" placeholder="مثال: اجتماع الغد" required /></label>
+            <label>الجهة<select name="target"><option value="الجميع">الجميع</option><option value="القادة">القادة</option><option value="الكشافة">الكشافة</option></select></label>
+            <label>التاريخ<input type="date" name="date" required /></label>
+            <label>النص<textarea name="body" rows="3" placeholder="اكتب نص التنبيه..."></textarea></label>
+            <button class="btn btn-gold btn-sm" type="submit">نشر التنبيه</button>
+          </form>
+          <article class="dash-panel"><div class="item-list" id="notificationsList"></div></article>
+        </section>
+
+        <!-- الطلائع -->
+        <section class="dash-view" data-view="patrols">
+          <div class="view-toolbar">
+            <p class="toolbar-note">طلائع الفرقة وقادتها</p>
+            <button class="btn btn-gold btn-sm edit-control" type="button" id="togglePatrolForm"><svg class="icon"><use href="#i-plus"></use></svg> طليعة جديدة</button>
+          </div>
+          <form class="inline-form edit-control" id="patrolForm" hidden>
+            <label>اسم الطليعة<input type="text" name="name" placeholder="مثال: طليعة الصقر" required /></label>
+            <label>العريف<input type="text" name="leader" placeholder="اسم العريف" required /></label>
+            <label>عدد الأعضاء<input type="number" name="count" min="1" max="30" value="6" required /></label>
+            <button class="btn btn-gold btn-sm" type="submit">إضافة الطليعة</button>
+          </form>
+          <div class="patrol-grid" id="patrolsGrid"></div>
+        </section>
+
+        <!-- التقييم الكشفي -->
+        <section class="dash-view" data-view="evaluation">
+          <div class="view-toolbar">
+            <p class="toolbar-note">تقييم مهارات وأداء الكشافة</p>
+            <button class="btn btn-gold btn-sm edit-control" type="button" id="saveEvaluation"><svg class="icon"><use href="#i-check"></use></svg> حفظ التقييم</button>
+          </div>
+          <article class="dash-panel">
+            <div class="table-wrap">
+              <table class="dash-table">
+                <thead><tr><th>الكشاف</th><th>الطليعة</th><th>الانضباط</th><th>المهارات</th><th>المشاركة</th><th>الدرجة</th><th>التقدير</th></tr></thead>
+                <tbody id="evaluationBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ملاحظات الكشافة -->
+        <section class="dash-view" data-view="notes">
+          <div class="view-toolbar">
+            <p class="toolbar-note">ملاحظات القادة على أداء الكشافة</p>
+            <button class="btn btn-gold btn-sm edit-control" type="button" id="toggleNoteForm"><svg class="icon"><use href="#i-plus"></use></svg> ملاحظة جديدة</button>
+          </div>
+          <form class="inline-form edit-control" id="noteForm" hidden>
+            <label>الكشاف<select name="scout" id="noteScoutSelect"></select></label>
+            <label>النوع<select name="type"><option value="positive">إيجابي</option><option value="develop">تطويري</option><option value="general">عام</option></select></label>
+            <label>تاريخ الملاحظة<input type="date" name="date" required /></label>
+            <label>الملاحظة<textarea name="text" rows="3" placeholder="اكتب الملاحظة..." required></textarea></label>
+            <button class="btn btn-gold btn-sm" type="submit">حفظ الملاحظة</button>
+          </form>
+          <article class="dash-panel"><div class="item-list" id="notesList"></div></article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="dashToast" role="status" aria-live="polite"></div>
+  <script src="admin.js?v=15"></script>
+</body>
+</html>

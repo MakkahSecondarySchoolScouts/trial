@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <script src="trial-seed.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c4a37" />
+  <title>تسجيل الدخول | كشافة مكة الثانوية</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css?v=21" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-shell">
+    <aside class="auth-brand">
+      <div class="auth-brand-inner">
+        <span class="auth-emblem"><svg class="icon"><use href="#i-emblem"></use></svg></span>
+        <h1>كشافة مكة الثانوية</h1>
+        <p>منطقة القادة والمشرفين</p>
+        <div class="auth-quote">
+          <span>كن مستعداً</span>
+          <small>إدارة الفرقة، الأعضاء، الأخبار، والفعاليات من مكان واحد.</small>
+        </div>
+        <ul class="auth-features">
+          <li><svg class="icon"><use href="#i-users"></use></svg> متابعة الأعضاء والوحدات</li>
+          <li><svg class="icon"><use href="#i-news"></use></svg> نشر الأخبار والإعلانات</li>
+          <li><svg class="icon"><use href="#i-calendar"></use></svg> جدولة المخيمات والرحلات</li>
+        </ul>
+      </div>
+      <span class="auth-pattern" aria-hidden="true"></span>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <span class="auth-tag"><svg class="icon icon-sm"><use href="#i-lock"></use></svg> دخول آمن للإدارة</span>
+        <h2>تسجيل الدخول</h2>
+        <p class="auth-desc">أدخل بياناتك للوصول إلى لوحة تحكم الفرقة.</p>
+
+        <form id="loginForm" novalidate>
+          <label>اسم المستخدم
+            <span class="input-wrap"><svg class="icon"><use href="#i-users"></use></svg><input type="text" name="username" placeholder="اسم المستخدم" autocomplete="username" required /></span>
+          </label>
+          <label>كلمة المرور
+            <span class="input-wrap"><svg class="icon"><use href="#i-lock"></use></svg><input type="password" name="password" placeholder="••••" autocomplete="current-password" required /></span>
+          </label>
+          <div class="auth-options">
+            <label class="remember"><input type="checkbox" name="remember" checked /> تذكرني</label>
+            <a href="mailto:whave0972@gmail.com?subject=%D8%A7%D8%B3%D8%AA%D8%B9%D8%A7%D8%AF%D8%A9%20%D9%83%D9%84%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1" class="auth-forgot">نسيت كلمة المرور؟</a>
+          </div>
+
+          <p class="login-error" id="loginError" hidden>بيانات الدخول غير صحيحة، حاول مرة أخرى.</p>
+
+          <button class="btn btn-gold btn-block" type="submit">دخول إلى لوحة التحكم <svg class="icon"><use href="#i-arrow"></use></svg></button>
+        </form>
+
+        <a class="back-link" href="index.html"><svg class="icon"><use href="#i-arrow"></use></svg> العودة إلى موقع الكشافة</a>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="dashToast" role="status" aria-live="polite"></div>
+  <script src="admin.js?v=13"></script>
+</body>
+</html>
