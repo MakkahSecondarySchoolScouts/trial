@@ -78,7 +78,7 @@
     });
     fab.innerHTML =
       '<span class="ai-fab-pulse" aria-hidden="true"></span>' +
-      '<svg class="ai-fab-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/><path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>' +
+      '<img class="ai-fab-open" src="assistant-icon.png?v=1" alt="" aria-hidden="true" />' +
       '<svg class="ai-fab-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
 
     var panel = el("section", "ai-panel", {
@@ -90,7 +90,7 @@
 
     panel.innerHTML =
       '<div class="ai-head">' +
-        '<div class="ai-head-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l1.9 4.6L18.5 8.5l-4.6 1.9L12 15l-1.9-4.6L5.5 8.5l4.6-1.9L12 2zm7 10l1 2.4 2.4 1-2.4 1L19 19l-1-2.6-2.4-1 2.4-1L19 12zM5 13l1.3 3.2L9.5 17.5l-3.2 1.3L5 22l-1.3-3.2L.5 17.5l3.2-1.3L5 13z"/></svg></div>' +
+        '<div class="ai-head-icon" aria-hidden="true"><img src="assistant-icon.png?v=1" alt="" /></div>' +
         '<div class="ai-head-info">' +
           '<div class="ai-head-title">مساعد كشافة مكة الذكي</div>' +
           '<div class="ai-head-status">متصل للمساعدة</div>' +
@@ -154,7 +154,7 @@
     if (role === "user") {
       avatar.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
     } else {
-      avatar.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2l1.9 4.6L18.5 8.5l-4.6 1.9L12 15l-1.9-4.6L5.5 8.5l4.6-1.9L12 2z"/></svg>';
+      avatar.innerHTML = '<img src="assistant-icon.png?v=1" alt="" />';
     }
     var body = el("div", "ai-msg-body");
     var bubble = el("div", "ai-bubble");
