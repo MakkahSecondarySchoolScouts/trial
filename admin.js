@@ -62,9 +62,9 @@
       goTo(href, false);
     });
 
-    const STORAGE_KEY = "makkah_scouts_admin";
-    const ACCOUNTS_KEY = "makkah_scouts_accounts";
-    const PENDING_KEY = "makkah_scouts_pending_login";
+    const STORAGE_KEY = "makkah_scouts_trial_admin";
+    const ACCOUNTS_KEY = "makkah_scouts_trial_accounts";
+    const PENDING_KEY = "makkah_scouts_trial_pending_login";
     const ADMIN_USER = "admin";
     const ADMIN_PASS = "1234";
     const ROLE_LABELS = {
@@ -337,7 +337,7 @@
     if (userLabel) userLabel.textContent = session.name || session.user;
 
     /* ---------- ربط السيرفر ---------- */
-    const TOKEN_KEY = "makkah_scouts_server_token";
+    const TOKEN_KEY = "makkah_scouts_trial_server_token";
     const DEFAULT_SERVER_TOKEN = "makkah-scouts-2026-9d4f2b";
     function ensureServerToken() {
       try {
@@ -471,7 +471,7 @@
     const NOTE_LABELS = { positive: "إيجابي", develop: "تطويري", general: "عام" };
 
     /* ---------- بيانات الموقع المشتركة (سيرفر + نسخة محلية) ---------- */
-    const SITE_KEY = "makkah_scouts_site";
+    const SITE_KEY = "makkah_scouts_trial_site";
     let siteData = null;
     let localRevision = 0;
     let commitQueue = Promise.resolve();

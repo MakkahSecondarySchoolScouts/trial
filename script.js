@@ -141,7 +141,7 @@
     const LEADER_LABELS = ["قائد الفرقة", "نائب القائد", "عريف أول", "عريف"];
 
     /* ---------- بيانات الموقع المشتركة ---------- */
-    const SITE_KEY = "makkah_scouts_site";
+    const SITE_KEY = "makkah_scouts_trial_site";
     let siteData = null;
     function siteDefaults() {
       return {
@@ -404,7 +404,7 @@
     const form = document.getElementById("joinForm");
     const formSuccess = document.getElementById("formSuccess");
     const formError = document.getElementById("formError");
-    const PENDING_KEY = "makkah_scouts_pending_requests";
+    const PENDING_KEY = "makkah_scouts_trial_pending_requests";
 
     function pendingRequests() {
       try {
