@@ -4,6 +4,10 @@
 (function () {
   "use strict";
 
+  /* على الاستضافة الثابتة (GitHub Pages) لا يوجد سيرفر API؛ نتجاوز طلبات الشبكة
+     الفاشلة ونعتمد على البيانات المحلية مباشرة، فيكون الحفظ والإرسال أسرع بلا أخطاء 404. */
+  var HAS_SERVER_API = !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$|^0\.0\.0\.0$|^\[::1\]$/i.test(location.hostname) && location.protocol !== "file:";
+
   const SPRITE = `
   <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-emblem" viewBox="0 0 64 64"><path d="M32 3c3.5 5.5 5.3 11 5 16.5 4.7-4.7 10.3-7 16.8-7-1 6.8-3.6 12.6-8 17.4 3.8 1.9 7.3 5.2 10.2 10-6.7 2.3-13.2 1.4-19-2.6-.6 7.6-2.5 14.3-5 22.7-2.5-8.4-4.4-15.1-5-22.7-5.8 4-12.3 4.9-19 2.6 2.9-4.8 6.4-8.1 10.2-10-4.4-4.8-7-10.6-8-17.4 6.5 0 12.1 2.3 16.8 7C26.7 14 28.5 8.5 32 3z" fill="currentColor"/><circle cx="32" cy="30" r="5.5" fill="#fff" opacity=".9"/><path d="M28 49h8l-4 12z" fill="currentColor"/></symbol>
@@ -216,6 +220,7 @@
         }
 
         /* الدخول عبر السيرفر أولاً حتى يعمل الحساب المقبول من أي جهاز */
+        if (HAS_SERVER_API) {
         try {
           const response = await fetch("/api/login", {
             method: "POST",
@@ -241,6 +246,7 @@
             }
           }
         } catch (error) { /* السيرفر غير شغال، نكمل بالحسابات المحلية */ }
+        }
 
         const account = getAccounts().find(function (item) {
           return String(item.username).toLowerCase() === username.toLowerCase();
@@ -355,6 +361,7 @@
       return headers;
     }
     async function apiRequest(path, options) {
+      if (!HAS_SERVER_API) throw new Error("offline");
       const settings = options || {};
       const response = await fetch(path, Object.assign({ headers: apiHeaders(!!settings.body) }, settings));
       let data = {};

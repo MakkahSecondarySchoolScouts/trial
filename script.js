@@ -4,6 +4,10 @@
 (function () {
   "use strict";
 
+  /* على الاستضافة الثابتة (GitHub Pages) لا يوجد سيرفر API؛ نتجاوز طلبات الشبكة
+     الفاشلة ونعتمد على البيانات المحلية مباشرة، فيكون الإرسال أسرع بلا أخطاء 404. */
+  var HAS_SERVER_API = !/(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$|^0\.0\.0\.0$|^\[::1\]$/i.test(location.hostname) && location.protocol !== "file:";
+
   document.addEventListener("DOMContentLoaded", function () {
     const header = document.getElementById("siteHeader");
     const menuToggle = document.getElementById("menuToggle");
@@ -334,6 +338,7 @@
         if (raw) siteData = normalizeSiteData(JSON.parse(raw));
       } catch (error) { /* تجاهل النسخة التالفة */ }
       renderPublicData();
+      if (!HAS_SERVER_API) return;
       try {
         const response = await fetch("/api/site-data");
         const result = await response.json();
@@ -414,6 +419,7 @@
       } catch (error) { return []; }
     }
     async function flushPendingRequests() {
+      if (!HAS_SERVER_API) return;
       try {
         const config = await fetch("/api/config");
         if (!config.ok) return;
@@ -477,6 +483,20 @@
         if (formError) formError.hidden = true;
         if (submitBtn) submitBtn.disabled = true;
         try {
+          if (!HAS_SERVER_API) {
+            const queue = pendingRequests();
+            queue.unshift(Object.assign({ id: "local-" + Date.now(), createdAt: new Date().toISOString() }, payload));
+            try { localStorage.setItem(PENDING_KEY, JSON.stringify(queue)); } catch (e) { /* تجاهل */ }
+            if (formSuccess) {
+              formSuccess.textContent = "تم استلام طلبك في النسخة التجريبية، وسيظهر للقادة عند اعتماد النسخة الرسمية.";
+              formSuccess.hidden = false;
+              formSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            showToast("تم إرسال طلبك.");
+            form.reset();
+            required.forEach(function (field) { field.classList.remove("is-invalid"); });
+            return;
+          }
           const response = await fetch("/api/join-requests", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
