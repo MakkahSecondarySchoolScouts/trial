@@ -6,7 +6,9 @@
   "use strict";
 
   var AI_ENDPOINT = window.MAKKAH_AI_ENDPOINT || "https://script.google.com/macros/s/AKfycbx-RNK-mtNVD6_k_ZEv9hOqZjeaVFlHAR14Wdt8XJCqpOKW8UqCTSt6baaf9BfT9Wxv/exec";
-  var MAX_HISTORY = 12;
+  var MAX_HISTORY = 8;
+  var REQUEST_TIMEOUT = 45000;
+  var ANSWER_CACHE_KEY = "makkah_ai_answers_v1";
   var SESSION_ID = (function () {
     try {
       var key = "makkah_ai_session";
@@ -23,6 +25,35 @@
 
   function apiUrl(path) {
     return AI_ENDPOINT + (AI_ENDPOINT.indexOf("?") === -1 ? "?" : "&") + "api=" + encodeURIComponent(path);
+  }
+
+  function cacheKeyFor(text) {
+    return String(text || "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  function readAnswerCache() {
+    try { return JSON.parse(sessionStorage.getItem(ANSWER_CACHE_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+
+  function getCachedAnswer(text) {
+    var item = readAnswerCache()[cacheKeyFor(text)];
+    if (!item || !item.r) return "";
+    if (Date.now() - Number(item.t || 0) > 1800000) return "";
+    return String(item.r);
+  }
+
+  function setCachedAnswer(text, reply) {
+    try {
+      var cache = readAnswerCache();
+      cache[cacheKeyFor(text)] = { r: String(reply || ""), t: Date.now() };
+      var keys = Object.keys(cache);
+      if (keys.length > 20) {
+        keys.sort(function (a, b) { return (cache[a].t || 0) - (cache[b].t || 0); });
+        keys.slice(0, keys.length - 20).forEach(function (k) { delete cache[k]; });
+      }
+      sessionStorage.setItem(ANSWER_CACHE_KEY, JSON.stringify(cache));
+    } catch (e) { /* تجاهل */ }
   }
 
   var SUGGESTIONS = [
@@ -219,6 +250,20 @@
     }
   }
 
+  function fitToKeyboard(ui) {
+    if (!state.open || !window.visualViewport) return;
+    var vv = window.visualViewport;
+    var gap = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+    if (gap > 90) {
+      ui.panel.style.height = Math.max(260, Math.round(vv.height - 84)) + "px";
+      ui.panel.style.bottom = Math.round(gap + 8) + "px";
+    } else {
+      ui.panel.style.height = "";
+      ui.panel.style.bottom = "";
+    }
+    scrollToBottom(ui);
+  }
+
   function openPanel(ui) {
     state.open = true;
     ui.panel.classList.add("is-open");
@@ -231,13 +276,15 @@
       renderSuggestions(ui, SUGGESTIONS);
     }
     refreshStatus(ui);
-    setTimeout(function () { ui.input.focus(); }, 180);
+    setTimeout(function () { ui.input.focus(); fitToKeyboard(ui); }, 180);
   }
 
   function closePanel(ui) {
     state.open = false;
     ui.panel.classList.remove("is-open");
     ui.panel.setAttribute("aria-hidden", "true");
+    ui.panel.style.height = "";
+    ui.panel.style.bottom = "";
     ui.fab.setAttribute("aria-expanded", "false");
     ui.fab.setAttribute("aria-label", "فتح مساعد كشافة مكة الذكي");
   }
@@ -267,11 +314,24 @@
         return { role: m.role === "user" ? "user" : "model", content: m.content };
       })
     });
-    var res = await fetch(apiUrl("/api/ai"), {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      body: payload
-    });
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT) : null;
+    var res;
+    try {
+      res = await fetch(apiUrl("/api/ai"), {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: payload,
+        signal: controller ? controller.signal : undefined
+      });
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        return { ok: false, error: "تأخر رد المساعد. تحقق من الاتصال وحاول مرة أخرى." };
+      }
+      throw err;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
     var data = {};
     try { data = await res.json(); } catch (e) { data = {}; }
     if (!res.ok || !data.ok) {
@@ -294,11 +354,18 @@
     var typingNode = addMessage(ui, "bot", "", { typing: true });
 
     try {
-      var result = await callBackend(text, state.messages.slice(0, -1));
+      var history = state.messages.slice(0, -1);
+      var result = null;
+      if (!history.length) {
+        var cachedReply = getCachedAnswer(text);
+        if (cachedReply) result = { ok: true, reply: cachedReply };
+      }
+      if (!result) result = await callBackend(text, history);
       typingNode.remove();
       var reply;
       if (result.ok) {
         reply = String(result.reply || "").trim() || "عذراً، لم أتمكن من صياغة رد مناسب حالياً. يمكنك التواصل مع الفرقة عبر البريد: whave0972@gmail.com";
+        if (!history.length) setCachedAnswer(text, reply);
       } else {
         reply = result.error || "عذراً، حدث خلل مؤقت. يمكنك المحاولة مرة أخرى أو التواصل مع الفرقة عبر البريد: whave0972@gmail.com";
       }
@@ -357,6 +424,12 @@
     if (document.querySelector(".ai-fab")) return;
     var ui = buildUI();
     bindEvents(ui);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", function () { fitToKeyboard(ui); });
+      window.visualViewport.addEventListener("scroll", function () { fitToKeyboard(ui); });
+    }
+    // تسخين الخادم مبكراً حتى يكون أول رد أسرع
+    setTimeout(function () { refreshStatus(ui); }, 900);
   }
 
   if (document.readyState === "loading") {

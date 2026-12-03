@@ -1454,3 +1454,30 @@ body.is-entering { animation: pageEnter .42s cubic-bezier(.22,.8,.24,1) both; }
 .join-list li:hover { transform: translateX(-4px); background: rgba(255, 255, 255, .06); border-radius: 12px; }
 .news-modal-card { border-top: 4px solid var(--gold); }
 
+
+/* =========================================================
+   توافق الجوال (iOS / Android) — آمن للشاشات ولوحات المفاتيح
+   ========================================================= */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; }
+body { max-width: 100%; }
+
+.news-modal-card { max-height: min(84vh, 780px); max-height: min(84dvh, 780px); }
+
+@media (max-width: 680px) {
+  .to-top {
+    inset-inline-end: calc(14px + env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .toast { bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .news-modal {
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+}
+
+/* منع تكبير iOS وضمان حجم متساوٍ للحقول بين iPhone و Android */
+@media (max-width: 680px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea { font-size: 16px; }
+}
