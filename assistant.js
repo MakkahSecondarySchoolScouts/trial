@@ -116,7 +116,8 @@
       id: "aiPanel",
       role: "dialog",
       "aria-label": "مساعد كشافة مكة الذكي",
-      "aria-hidden": "true"
+      "aria-hidden": "true",
+      "inert": ""
     });
 
     panel.innerHTML =
@@ -268,6 +269,7 @@
     state.open = true;
     ui.panel.classList.add("is-open");
     ui.panel.setAttribute("aria-hidden", "false");
+    ui.panel.removeAttribute("inert");
     ui.fab.setAttribute("aria-expanded", "true");
     ui.fab.setAttribute("aria-label", "إغلاق مساعد كشافة مكة الذكي");
     if (!state.greeted) {
@@ -283,6 +285,7 @@
     state.open = false;
     ui.panel.classList.remove("is-open");
     ui.panel.setAttribute("aria-hidden", "true");
+    ui.panel.setAttribute("inert", "");
     ui.panel.style.height = "";
     ui.panel.style.bottom = "";
     ui.fab.setAttribute("aria-expanded", "false");

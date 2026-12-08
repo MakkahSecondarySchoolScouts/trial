@@ -1481,3 +1481,215 @@ body { max-width: 100%; }
   select,
   textarea { font-size: 16px; }
 }
+
+/* =========================================================
+   لمسة المظهر والسلاسة — تحديث 2026
+   ========================================================= */
+
+::selection { background: rgba(234, 181, 74, .32); color: var(--green-950); }
+
+* { scrollbar-width: thin; scrollbar-color: rgba(15, 90, 67, .38) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--green-600), var(--green-800));
+  border: 2px solid var(--cream);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(var(--green-500), var(--green-700)); }
+
+body { text-rendering: optimizeLegibility; }
+h1, h2, h3 { text-wrap: balance; }
+
+/* ظهور متدرج وهادئ للعناصر */
+.reveal {
+  transition-delay: var(--reveal-delay, 0ms);
+  transition-timing-function: cubic-bezier(.22, .8, .24, 1);
+}
+
+/* ---------- الهيرو ---------- */
+.hero h1 span {
+  background: linear-gradient(110deg, #ffe8b0 0%, var(--gold) 34%, #fff4d2 52%, var(--gold) 68%, #f0c46a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroGoldShimmer 8s ease-in-out infinite;
+}
+@keyframes heroGoldShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.pill { position: relative; overflow: hidden; }
+.pill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 42%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .3), transparent);
+  transform: translateX(-180%) skewX(-18deg);
+  animation: pillSheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes pillSheen {
+  0%, 62% { transform: translateX(-180%) skewX(-18deg); }
+  88%, 100% { transform: translateX(320%) skewX(-18deg); }
+}
+
+.hero-visual { isolation: isolate; }
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: 10% -7% -12% 8%;
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 55% 45%, rgba(234, 181, 74, .32), transparent 64%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+.hero-frame { z-index: 1; animation: heroFloat 8s ease-in-out infinite; }
+.hero-badge { animation: heroFloat 6.5s ease-in-out .9s infinite; }
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* حركة خفيفة داخل رسم المخيم */
+.scene-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sunGlow 7s ease-in-out infinite;
+}
+@keyframes sunGlow {
+  0%, 100% { opacity: .78; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.07); }
+}
+.scene-cloud {
+  animation: cloudDrift 20s ease-in-out infinite alternate;
+}
+.scene-cloud.cloud-b { animation-duration: 26s; animation-delay: -5s; }
+@keyframes cloudDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(18px); }
+}
+.scene-flame {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: flameFlicker 1.7s ease-in-out infinite alternate;
+}
+.scene-flame.flame-b { animation-duration: 1.15s; animation-delay: .25s; }
+@keyframes flameFlicker {
+  from { transform: scaleY(.93) scaleX(1.04); opacity: .86; }
+  to { transform: scaleY(1.07) scaleX(.95); opacity: 1; }
+}
+
+/* ---------- شريط الإحصائيات ---------- */
+.stats-grid {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--white), var(--white)) padding-box,
+    linear-gradient(135deg, rgba(234, 181, 74, .55), rgba(226, 234, 228, .75) 42%, rgba(29, 143, 106, .32)) border-box;
+}
+.stat .icon { transition: transform .3s ease, box-shadow .3s ease; }
+.stat:hover .icon { transform: translateY(-2px) rotate(-6deg) scale(1.06); box-shadow: 0 10px 20px rgba(217, 154, 38, .18); }
+.stat strong { font-variant-numeric: tabular-nums; }
+
+/* ---------- نعومة البطاقات ---------- */
+.value-card, .unit-card, .program-card, .news-card, .public-event-card, .contact-item {
+  transition: transform .32s cubic-bezier(.22, .8, .24, 1), box-shadow .32s ease, border-color .32s ease, background .32s ease;
+}
+.program-card p, .value-card p, .news-body p, .unit-card p { line-height: 1.95; }
+.news-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, .2) 1px, transparent 1px);
+  background-size: 18px 18px;
+  opacity: .38;
+  mask-image: linear-gradient(180deg, #000, transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 72%);
+  pointer-events: none;
+}
+.news-thumb > .icon { position: relative; z-index: 1; }
+.news-date { z-index: 2; }
+.gallery-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, .18) 1px, transparent 1px);
+  background-size: 20px 20px;
+  opacity: .3;
+  pointer-events: none;
+}
+.gallery-item figcaption, .gallery-item > .icon { z-index: 1; }
+
+/* ---------- لمعان الأزرار ---------- */
+.btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, .34) 48%, transparent 64%);
+  transform: translateX(-170%);
+  transition: transform .75s ease;
+  pointer-events: none;
+}
+.btn:hover::after { transform: translateX(170%); }
+.nav-join { overflow: hidden; }
+
+/* ---------- قسم الانضمام ---------- */
+.join-grid::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -110px;
+  top: -130px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(234, 181, 74, .22), transparent 68%);
+  pointer-events: none;
+}
+.join-form input:focus, .join-form select:focus, .join-form textarea:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 4px rgba(20, 116, 85, .14), 0 8px 22px rgba(7, 53, 40, .06);
+}
+
+/* ---------- الشريط العلوي ---------- */
+.site-header { transition: box-shadow .3s ease, background .3s ease, border-color .3s ease; }
+.admin-login-link { transition: background .2s, color .2s, transform .2s; }
+.admin-login-link:hover { transform: translateY(-1px); }
+
+/* ---------- سلاسة اللمس ---------- */
+body.menu-open { overflow: hidden; overscroll-behavior: none; }
+.main-nav.is-open { overscroll-behavior: contain; }
+
+@media (hover: none) {
+  .btn:hover, .nav-link:hover, .value-card:hover, .unit-card:hover, .program-card:hover,
+  .news-card:hover, .public-event-card:hover, .contact-item:hover, .stat:hover { transform: none; }
+  .program-card:hover .program-icon, .gallery-item:hover > .icon, .gallery-item.has-image:hover > img { transform: none; }
+  .btn:hover::after, .pill::after { display: none; }
+}
+
+/* تقليل الحمل الحسابي على الجوال */
+@media (max-width: 680px) {
+  .site-header {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(252, 250, 244, .97);
+  }
+  .site-header.is-scrolled { background: rgba(255, 255, 255, .98); }
+  .hero::before { filter: none; opacity: .75; }
+  .hero-frame, .hero-badge, .pill::after { animation: none; }
+  .hero-visual::before { display: none; }
+  .reveal { transform: translateY(16px); transition-duration: .55s; }
+  .news-thumb::before, .gallery-item::before { opacity: .22; }
+}
+
+/* إيقاف الحركة لمن يفضّل تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 span, .hero-frame, .hero-badge, .pill::after,
+  .scene-sun, .scene-cloud, .scene-flame { animation: none !important; }
+  .btn::after { display: none; }
+}

@@ -58,12 +58,17 @@
     }
 
     /* ---------- الهيدر والقائمة النشطة ---------- */
+    let maxScroll = 0;
+    function measureScroll() {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      onScroll();
+    }
     function handleScroll() {
       const y = window.scrollY || window.pageYOffset;
       if (header) header.classList.toggle("is-scrolled", y > 12);
       if (toTop) toTop.classList.toggle("is-visible", y > 500);
       if (scrollProgress) {
-        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (maxScroll <= 0) maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         const progress = maxScroll > 0 ? Math.min(1, y / maxScroll) : 0;
         scrollProgress.style.transform = "scaleX(" + progress + ")";
       }
@@ -73,28 +78,46 @@
         if (section.getBoundingClientRect().top <= 140) activeId = section.id;
       });
       navLinks.forEach(function (link) {
-        link.classList.toggle("active", link.getAttribute("href") === "#" + activeId);
+        const isActive = link.getAttribute("href") === "#" + activeId;
+        link.classList.toggle("active", isActive);
+        if (isActive) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
     }
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    let scrollTicking = false;
+    function onScroll() {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(function () {
+        scrollTicking = false;
+        handleScroll();
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measureScroll, { passive: true });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(measureScroll).observe(document.body);
+    }
+    measureScroll();
 
     /* ---------- قائمة الجوال ---------- */
+    function setMenuState(isOpen) {
+      if (!mainNav || !menuToggle) return;
+      mainNav.classList.toggle("is-open", isOpen);
+      menuToggle.classList.toggle("is-open", isOpen);
+      if (navScrim) navScrim.classList.toggle("is-visible", isOpen);
+      document.body.classList.toggle("menu-open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
+    }
     function closeMenu() {
       if (!mainNav || !menuToggle) return;
-      mainNav.classList.remove("is-open");
-      menuToggle.classList.remove("is-open");
-      if (navScrim) navScrim.classList.remove("is-visible");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "فتح القائمة");
+      if (!mainNav.classList.contains("is-open")) return;
+      setMenuState(false);
     }
     if (menuToggle && mainNav) {
       menuToggle.addEventListener("click", function () {
-        const isOpen = mainNav.classList.toggle("is-open");
-        menuToggle.classList.toggle("is-open", isOpen);
-        if (navScrim) navScrim.classList.toggle("is-visible", isOpen);
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.setAttribute("aria-label", isOpen ? "إغلاق القائمة" : "فتح القائمة");
+        setMenuState(!mainNav.classList.contains("is-open"));
       });
       if (navScrim) navScrim.addEventListener("click", closeMenu);
       mainNav.addEventListener("click", function (event) {
@@ -113,6 +136,20 @@
 
     /* ---------- ظهور العناصر ---------- */
     const revealItems = document.querySelectorAll(".reveal");
+    const revealGroups = new Map();
+    revealItems.forEach(function (item) {
+      const parent = item.parentElement;
+      if (!parent) return;
+      const list = revealGroups.get(parent) || [];
+      list.push(item);
+      revealGroups.set(parent, list);
+    });
+    revealGroups.forEach(function (list) {
+      if (list.length < 2) return;
+      list.forEach(function (item, index) {
+        item.style.setProperty("--reveal-delay", Math.min(index * 80, 400) + "ms");
+      });
+    });
     if ("IntersectionObserver" in window) {
       const revealObserver = new IntersectionObserver(function (entries, observer) {
         entries.forEach(function (entry) {
@@ -125,6 +162,48 @@
       revealItems.forEach(function (item) { revealObserver.observe(item); });
     } else {
       revealItems.forEach(function (item) { item.classList.add("is-visible"); });
+    }
+
+    /* ---------- عدّاد الإحصائيات ---------- */
+    const statTargets = new Map();
+    let statsStarted = false;
+    function animateNumber(element, target) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || target <= 0) {
+        element.textContent = toLatinNumber(target);
+        return;
+      }
+      const startTime = performance.now();
+      const duration = 1100;
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        element.textContent = toLatinNumber(Math.round(target * eased));
+        if (progress < 1) window.requestAnimationFrame(step);
+      }
+      window.requestAnimationFrame(step);
+    }
+    function startStats() {
+      if (statsStarted) return;
+      statsStarted = true;
+      statTargets.forEach(function (target, element) { animateNumber(element, target); });
+    }
+    const statsBar = document.querySelector(".stats-bar");
+    if (statsBar && "IntersectionObserver" in window) {
+      const statsObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { startStats(); observer.disconnect(); }
+        });
+      }, { threshold: 0.35 });
+      statsObserver.observe(statsBar);
+    } else {
+      startStats();
+    }
+    function setStat(id, value) {
+      const element = document.getElementById(id);
+      if (!element) return;
+      statTargets.set(element, value);
+      if (statsStarted) element.textContent = toLatinNumber(value);
+      else element.textContent = "0";
     }
 
     /* ---------- أرقام إنجليزية (0-9) ---------- */
@@ -247,7 +326,7 @@
       const categoryIcons = { camp: "i-tent", trip: "i-map", service: "i-hands" };
       grid.innerHTML = siteData.gallery.map(function (item, index) {
         const media = item.image
-          ? '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy">'
+          ? '<img src="' + esc(item.image) + '" alt="' + esc(item.title) + '" loading="lazy" decoding="async">'
           : '<svg class="icon"><use href="#' + (categoryIcons[item.category] || "i-image") + '"></use></svg>';
         return '<figure class="gallery-item ' + tiles[index % tiles.length] + (item.image ? " has-image" : "") + ' reveal is-visible" data-category="' + esc(item.category || "camp") + '">' +
           media + '<figcaption>' + esc(item.title) + '</figcaption></figure>';
@@ -261,10 +340,10 @@
       const leaders = members.filter(function (item) {
         return LEADER_LABELS.some(function (label) { return String(item.role || "").includes(label); });
       }).length;
-      setText("statMembers", toLatinNumber(members.length));
-      setText("statLeaders", toLatinNumber(leaders));
-      setText("statEvents", toLatinNumber(siteData.events.length));
-      setText("statNews", toLatinNumber(publishedNews().length));
+      setStat("statMembers", members.length);
+      setStat("statLeaders", leaders);
+      setStat("statEvents", siteData.events.length);
+      setStat("statNews", publishedNews().length);
     }
 
     function renderSocialLink(id, url) {
