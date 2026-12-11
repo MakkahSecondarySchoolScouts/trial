@@ -1658,6 +1658,25 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ---------- الشريط العلوي ---------- */
 .site-header { transition: box-shadow .3s ease, background .3s ease, border-color .3s ease; }
+
+/* ---------- شعار الموقع ---------- */
+.brand-mark-logo {
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.brand-mark-logo::after { display: none; }
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 8px 16px rgba(4, 36, 28, .28));
+  transition: transform .3s cubic-bezier(.22, .8, .24, 1);
+}
+.brand:hover .brand-logo { transform: scale(1.05) rotate(-2deg); }
+.footer-brand .brand-mark-logo { box-shadow: none; }
+.footer-brand .brand-logo { filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .35)); }
+
 .admin-login-link { transition: background .2s, color .2s, transform .2s; }
 .admin-login-link:hover { transform: translateY(-1px); }
 

@@ -1,5 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0c4a37"/>
-  <path d="M32 4c3.5 5.5 5.3 11 5 16.5 4.7-4.7 10.3-7 16.8-7-1 6.8-3.6 12.6-8 17.4 3.8 1.9 7.3 5.2 10.2 10-6.7 2.3-13.2 1.4-19-2.6-.6 7.6-2.5 14.3-5 22.7-2.5-8.4-4.4-15.1-5-22.7-5.8 4-12.3 4.9-19 2.6 2.9-4.8 6.4-8.1 10.2-10-4.4-4.8-7-10.6-8-17.4 6.5 0 12.1 2.3 16.8 7C26.7 15 28.5 9.5 32 4z" fill="#e6ad35"/>
-  <circle cx="32" cy="30" r="5" fill="#0c4a37"/>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2=".25" y2="1">
+      <stop offset="0%" stop-color="#1b7d5c"/>
+      <stop offset="55%" stop-color="#0b4a37"/>
+      <stop offset="100%" stop-color="#062a20"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2=".2" y2="1">
+      <stop offset="0%" stop-color="#fbe7a8"/>
+      <stop offset="45%" stop-color="#eab54a"/>
+      <stop offset="100%" stop-color="#c2831a"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="62" fill="url(#s)"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="url(#g)" stroke-width="3"/>
+  <g fill="url(#g)" transform="translate(9.6 13) scale(1.7)">
+    <path d="M32 3c3.5 5.5 5.3 11 5 16.5 4.7-4.7 10.3-7 16.8-7-1 6.8-3.6 12.6-8 17.4 3.8 1.9 7.3 5.2 10.2 10-6.7 2.3-13.2 1.4-19-2.6-.6 7.6-2.5 14.3-5 22.7-2.5-8.4-4.4-15.1-5-22.7-5.8 4-12.3 4.9-19 2.6 2.9-4.8 6.4-8.1 10.2-10-4.4-4.8-7-10.6-8-17.4 6.5 0 12.1 2.3 16.8 7C26.7 15 28.5 9.5 32 4z"/>
+    <path d="M28 49h8l-4 12z"/>
+  </g>
+  <circle cx="64" cy="64" r="8.6" fill="#0a3d2d"/>
+  <circle cx="64" cy="64" r="8.6" fill="none" stroke="#fbe7a8" stroke-width="1.6"/>
+  <circle cx="64" cy="64" r="3.8" fill="#fbe7a8"/>
 </svg>
